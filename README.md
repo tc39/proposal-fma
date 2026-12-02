@@ -1,6 +1,6 @@
 # Fused Multiply-Add
 
-Stage: 2
+Stage: 2.7
 
 Champion: Waldemar Horwat @waldemarhorwat
 
@@ -32,13 +32,17 @@ For a simple example of how one can use fused multiply-add, here's how we can co
 
 `let high = a * b` (using standard IEEE 754 multiplication)
 
-`let err = Math.fusedMultiplyAdd(a, b, -high)`
+`let err = Math.fma(a, b, -high)`
 
 At this point, barring overflow or underflow of Number's exponent range, $MV(a) × MV(b) = MV(high) + MV(err)$, with $high$ containing the most significant bits of the result and $err$ containing the least significant bits of the result.
 
-## Changes
+## Change History
 
 Made the following changes based on Stage 2 input:
 
-* Renamed from `Math.fma` to `Math.fusedMultiplyAdd`
-* Throw on non-Number inputs to match `Math.sumPrecise`
+* Renamed from `Math.fma` to `Math.fusedMultiplyAdd`.
+* Throw on non-Number inputs to match `Math.sumPrecise`.
+
+Made the following changes based on the November 2026 TC39 meeting discussion:
+
+* Renamed from `Math.fusedMultiplyAdd` back to `Math.fma`.
